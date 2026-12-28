@@ -1,3 +1,7 @@
+// Copyright 2026 thomaah
+// Licensed under the Apache License, Version 2.0. See the LICENSE file.
+// SPDX-License-Identifier: Apache-2.0
+
 function show(enabled, useSettingsInsteadOfPreferences) {
     if (useSettingsInsteadOfPreferences) {
         document.getElementsByClassName('state-on')[0].innerText = "Quiet YouTube Home’s extension is currently on. You can turn it off in the Extensions section of Safari Settings.";

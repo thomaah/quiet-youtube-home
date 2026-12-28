@@ -1,3 +1,7 @@
+// Copyright 2026 thomaah
+// Licensed under the Apache License, Version 2.0. See the LICENSE file.
+// SPDX-License-Identifier: Apache-2.0
+
 // Adds the footer line. A stylesheet can't create a link, so this needs a script.
 // home.css positions it and shows it only on the home page.
 const footer = document.createElement("footer");

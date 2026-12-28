@@ -1,8 +1,6 @@
-//
-//  SafariWebExtensionHandler.swift
-//  Quiet YouTube Home Extension
-//
-//
+// Copyright 2026 thomaah
+// Licensed under the Apache License, Version 2.0. See the LICENSE file.
+// SPDX-License-Identifier: Apache-2.0
 
 import SafariServices
 import os.log

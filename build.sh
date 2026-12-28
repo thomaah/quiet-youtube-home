@@ -1,4 +1,8 @@
 #!/bin/bash
+# Copyright 2026 thomaah
+# Licensed under the Apache License, Version 2.0. See the LICENSE file.
+# SPDX-License-Identifier: Apache-2.0
+
 # Wraps the extension in a Mac app with Xcode's own packager and opens the project.
 set -euo pipefail
 cd "$(dirname "$0")"

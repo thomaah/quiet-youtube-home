@@ -40,3 +40,7 @@ Safari removes temporary extensions when you quit it, or after 24 hours.
 ## If YouTube changes
 
 The extension relies on YouTube's own element names. If the feed comes back after a YouTube redesign, update the selectors in `extension/home.css`.
+
+## Licence
+
+Copyright 2026 thomaah. Licensed under the [Apache License 2.0](LICENSE).

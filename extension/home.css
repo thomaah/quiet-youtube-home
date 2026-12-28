@@ -1,4 +1,10 @@
 /*
+ * Copyright 2026 thomaah
+ * Licensed under the Apache License, Version 2.0. See the LICENSE file.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * YouTube keeps every page inside one app shell. The top bar and the sidebar
  * are siblings of the page area, so hiding the page area leaves them alone.
  */

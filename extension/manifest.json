@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Quiet YouTube Home",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Hides the recommended videos, Shorts, ads and topic buttons on the YouTube home page. Puts search in the middle and keeps the sidebar.",
   "icons": {
     "48": "icons/icon-48.png",
@@ -10,10 +10,15 @@
     "256": "icons/icon-256.png",
     "512": "icons/icon-512.png"
   },
+  "permissions": ["nativeMessaging"],
+  "background": {
+    "scripts": ["background.js"]
+  },
   "content_scripts": [
     {
       "matches": ["*://www.youtube.com/*"],
       "css": ["home.css"],
+      "js": ["switch.js"],
       "run_at": "document_start"
     },
     {

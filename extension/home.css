@@ -1,0 +1,104 @@
+/*
+ * YouTube keeps every page inside one app shell. The top bar and the sidebar
+ * are siblings of the page area, so hiding the page area leaves them alone.
+ */
+
+/* The home page: topic buttons, videos, ads and Shorts. YouTube changes
+   page-subtype on other pages (channels, subscriptions), so they still show. */
+ytd-browse[page-subtype="home"] {
+  display: none !important;
+}
+
+/* The grey placeholder boxes YouTube draws while the home page loads. */
+#home-container-skeleton {
+  display: none !important;
+}
+
+/* The blurred strip behind the topic buttons. Shrink it to the top bar's
+   height so it does not leave an empty band across the home page. */
+ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass.with-chipbar {
+  height: 56px !important;
+}
+
+/*
+ * Google-style layout: a large logo with the search bar under it. These rules
+ * apply only while the home page is showing, so on every other page both go
+ * back to YouTube's top bar. Narrow windows keep YouTube's compact layout.
+ */
+@media (min-width: 700px) {
+  ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) {
+    --quiet-search-top: max(42vh, 200px);
+
+    #masthead #center {
+      position: absolute !important;
+      top: var(--quiet-search-top) !important;
+      left: 50% !important;
+      width: min(640px, calc(100% - 220px)) !important;
+      margin: 0 !important;
+      transform: translateX(-50%) !important;
+    }
+
+    #masthead #center > yt-searchbox {
+      flex: 1 !important;
+      margin: 0 !important;
+    }
+
+    /* YouTube leaves a gap here for an icon, which pushes the bar off centre. */
+    #masthead .ytSearchboxComponentInputBox {
+      margin-left: 0 !important;
+    }
+
+    /* Keep the suggestion list inside the window; it scrolls if it is longer. */
+    #masthead .ytSearchboxComponentSuggestionsContainer {
+      max-height: calc(100vh - var(--quiet-search-top) - 72px) !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Hang the microphone off the end so the search bar itself is centred. */
+    #masthead #voice-search-button {
+      position: absolute !important;
+      left: 100% !important;
+      margin-left: 12px !important;
+    }
+
+    #masthead ytd-topbar-logo-renderer {
+      display: flex !important;
+      width: max-content !important;
+      position: absolute !important;
+      top: calc(var(--quiet-search-top) - 88px) !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) scale(3) !important;
+    }
+
+    #masthead ytd-topbar-logo-renderer #logo-icon {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    /* The small country code, such as "GB". */
+    #masthead ytd-topbar-logo-renderer #country-code {
+      display: none !important;
+    }
+  }
+}
+
+/* The footer line added by footer.js. */
+#quiet-youtube-home-footer {
+  display: none;
+}
+
+html:has(ytd-browse[page-subtype="home"]:not([hidden])) #quiet-youtube-home-footer {
+  display: block;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--yt-spec-text-secondary, #606060);
+  font: 12px/18px Roboto, Arial, sans-serif;
+  white-space: nowrap;
+}
+
+#quiet-youtube-home-footer a {
+  color: inherit;
+  text-decoration: underline;
+}
